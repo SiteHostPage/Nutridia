@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Meu Plano de Alimentação e Água</title>
+<style>
+:root{--bg:#F4FAF7;--card:#fff;--tx:#16301F;--mu:#5B7566;--ac:#1F7A4D;--ac2:#D6EEDF;--bd:#D5E5DB;--wa:#2D8CD6;--wn:#E8A317}
+@media (prefers-color-scheme:dark){:root{--bg:#0F1A14;--card:#18271F;--tx:#E6F2EA;--mu:#8FA899;--ac:#4CC38A;--ac2:#1F3A2B;--bd:#2A4034;--wa:#5AB0F0;--wn:#F0B84A;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.45}
+.app{max-width:720px;margin:0 auto;padding:16px 16px 90px}
+h1{font-size:22px;margin:6px 0 2px}h2{font-size:16px;margin:0 0 10px}
+.sub{color:var(--mu);font-size:14px;margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:12px}
+.tabs{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom,0)}
+.tabs button{flex:1;padding:12px 4px;border:0;background:none;color:var(--mu);font-size:13px;font-weight:600}
+.tabs button.on{color:var(--ac);box-shadow:inset 0 3px 0 var(--ac)}
+.tabs span{display:block;font-size:20px}
+.nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.nav button,.ic{background:var(--card);border:1px solid var(--bd);color:var(--tx);border-radius:10px;width:40px;height:40px;font-size:18px}
+.nav b{font-size:15px}
+.big{text-align:center}.big .n{font-size:44px;font-weight:700;color:var(--wa)}.big .m{color:var(--mu);font-size:14px}
+.bar{height:14px;background:var(--ac2);border-radius:8px;overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;background:var(--wa);transition:width .3s}
+.gl{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:10px 0}
+.g{aspect-ratio:1;border-radius:10px;border:2px solid var(--wa);background:none;color:var(--wa);font-weight:700;font-size:12px}.g.on{background:var(--wa);color:#fff}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.btn{flex:1;padding:12px 8px;border-radius:12px;border:1px solid var(--ac);background:var(--ac);color:#fff;font-size:15px;font-weight:600;cursor:pointer}.btn.o{background:none;color:var(--ac)}
+.msg{font-size:13px;color:var(--mu);text-align:center;margin-top:8px}
+.it{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--bd)}.it:first-of-type{border-top:0}
+.ctr{display:flex;align-items:center;gap:12px}.ctr button{width:36px;height:36px;border-radius:50%;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-size:18px}.ctr span{min-width:22px;text-align:center;font-weight:700}
+.meal{display:flex;gap:12px;align-items:flex-start;padding:12px;border:1px solid var(--bd);border-radius:12px;margin-bottom:8px;cursor:pointer;background:var(--card);width:100%;text-align:left;color:var(--tx);font:inherit}
+.meal .ck{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid var(--ac);display:grid;place-items:center;color:#fff;font-weight:700}
+.meal.on{background:var(--ac2);border-color:var(--ac)}.meal.on .ck{background:var(--ac)}
+.meal.next{border-color:var(--wn);box-shadow:0 0 0 2px var(--wn)}
+.meal small{color:var(--mu);display:block}.meal b{font-size:14px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:8px}
+.chip{flex:none;padding:8px 14px;border-radius:20px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-weight:600}.chip.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+input[type=number],textarea{width:100%;padding:10px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;font-size:12px;color:var(--mu)}
+.wk b{display:block;height:70px;border-radius:8px;background:var(--ac2);position:relative;overflow:hidden;margin:4px 0}.wk b i{position:absolute;bottom:0;left:0;right:0;background:var(--wa)}.wk .ok b i{background:var(--ac)}
+.st{display:grid;grid-template-columns:1fr 1fr;gap:8px}.st div{background:var(--ac2);border-radius:12px;padding:12px;text-align:center}.st b{display:block;font-size:22px;color:var(--ac)}.st span{font-size:12px;color:var(--mu)}
+ul.tp{margin:0;padding-left:18px;font-size:14px}ul.tp li{margin-bottom:4px}
+svg{width:100%;height:auto}
+.link{background:none;border:0;color:var(--mu);text-decoration:underline;font-size:13px;padding:8px}
+.warn{font-size:12px;color:var(--mu);text-align:center;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<nav class="tabs" id="tabs">
+<button data-t="hoje"><span>💧</span>Hoje</button>
+<button data-t="menu"><span>🍽️</span>Cardápio</button>
+<button data-t="prog"><span>📈</span>Progresso</button>
+</nav>
+<script>
+(function(){
+var META=2000,COPO=250,KEY="plano-saude-v1";
+var H=[["07h00","Café da manhã",7],["10h00","Lanche da manhã",10],["12h30","Almoço",12.5],["15h30","Lanche da tarde",15.5],["19h30","Jantar",19.5]];
+var D={
+0:["Pão integral 50 g + 2 ovos mexidos + 1 fatia de mamão (100 g)","1 pera (150 g)","Arroz 100 g + feijão 100 g + peixe ou frango 120 g + salada à vontade","1 banana (100 g) + aveia 15 g","Sopa de legumes com carne magra desfiada 300 g"],
+1:["Pão integral 50 g (2 fatias) + 2 ovos mexidos + 1 banana 100 g","1 maçã (150 g)","Arroz 100 g + feijão 100 g + frango grelhado 120 g + salada e legumes","Iogurte natural 170 g + 1 colher de sopa de aveia (15 g)","Omelete de 2 ovos com tomate e cebola + salada"],
+2:["Mingau: aveia 30 g + leite desnatado 200 ml + canela","1 laranja (180 g)","Arroz 100 g + feijão 100 g + carne moída magra 100 g + abobrinha e cenoura","Pão integral 50 g + 1 fatia de queijo branco (30 g)","Sopa de legumes 300 g com frango desfiado 80 g"],
+3:["Pão integral 50 g + queijo branco 30 g + café sem açúcar","1 pera (150 g)","Arroz 100 g + feijão 100 g + peixe assado (tilápia) 120 g + salada","Iogurte natural 170 g + 1/2 mamão (100 g)","2 ovos mexidos + legumes refogados 150 g"],
+4:["Tapioca (30 g de goma) + 1 ovo mexido + 1 fatia de queijo branco","1 banana (100 g)","Arroz 100 g + lentilha ou feijão 100 g + frango desfiado 120 g + brócolis e couve-flor","1 fruta (150 g) + 5 castanhas de caju sem sal (20 g)","Sopa de legumes com macarrão 300 g + frango 80 g"],
+5:["Mingau de aveia 30 g + leite 200 ml + 1 banana pequena","1 maçã (150 g)","Arroz 100 g + feijão 100 g + bife grelhado (patinho) 120 g + salada","Pão integral 50 g + 2 fatias de peito de peru (30 g)","Atum em lata escorrido 80 g + salada de tomate, alface e pepino + 1 fatia de pão integral"],
+6:["Cuscuz de milho 100 g + 1 ovo cozido + café sem açúcar","1 laranja (180 g)","Arroz 100 g + feijão 100 g + frango assado sem pele 120 g + legumes assados","Iogurte natural 170 g + 1 fruta picada (100 g)","Omelete de 2 ovos com espinafre ou couve + salada"]};
+var NOMES=["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"],AB=["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"],MES=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+var REF=["Arroz: <b>100 g</b> (4 colheres de sopa)","Feijão: <b>100 g</b> (1 concha pequena)","Frango, carne magra ou peixe: <b>120 g</b>","Legumes cozidos: <b>150 g</b>","Salada crua: à vontade","Azeite: <b>5 g</b> (1 colher de chá) para temperar tudo"];
+var DICAS=["Beba 2 litros de água por dia","Evite frituras, embutidos, refrigerante e açúcar","Prefira grelhar, assar ou cozinhar","Tempere com alho, cebola, limão e ervas, com pouco sal","Cozinhe feijão, frango e legumes no domingo e congele em porções","Atividade física regular: 150 min por semana, se o médico liberar"];
+
+var mem={};
+function load(){try{var r=localStorage.getItem(KEY);return r?JSON.parse(r):mem}catch(e){return mem}}
+function save(){mem=S;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+var S=load(),tab="hoje",cur=new Date(),mday=new Date().getDay();cur.setHours(12,0,0,0);
+function key(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function empty(){return{ml:0,ref:0,alc:0,cafe:0,m:[0,0,0,0,0],ex:0,peso:"",nota:""}}
+function get(d){return S[key(d)]||empty()}
+function put(v){S[key(cur)]=v;save()}
+function fm(x){return String(x).replace(".",",")}
+function hoje(d){return key(d)===key(new Date())}
+var app=document.getElementById("app");
+
+function vHoje(){
+ var v=get(cur),n=Math.floor(v.ml/COPO),dia=D[cur.getDay()],now=new Date(),nx=-1;
+ if(hoje(cur)){var h=now.getHours()+now.getMinutes()/60;for(var i=0;i<5;i++){if(!v.m[i]&&H[i][2]+0.75>=h){nx=i;break}}}
+ var t='<h1>Meu Plano de Hoje</h1><p class="sub">Água, refeições e controle do dia</p>';
+ t+='<div class="nav"><button data-a="dia" data-d="-1" aria-label="Dia anterior">‹</button><b>'+(hoje(cur)?"Hoje, ":"")+NOMES[cur.getDay()]+", "+cur.getDate()+" "+MES[cur.getMonth()]+'</b><button data-a="dia" data-d="1" aria-label="Próximo dia">›</button></div>';
+ t+='<div class="card big"><div class="n">'+v.ml+' ml</div><div class="m">de '+META+' ml ('+fm((v.ml/1000).toFixed(2))+' L)</div><div class="bar"><i style="width:'+Math.min(100,v.ml/META*100)+'%"></i></div><div class="gl">';
+ for(i=1;i<=8;i++)t+='<button class="g'+(i<=n?' on':'')+'" data-a="copo" data-i="'+i+'">'+i+'</button>';
+ t+='</div><div class="row"><button class="btn o" data-a="ml" data-d="-250">− Copo</button><button class="btn" data-a="ml" data-d="250">+ Copo 250 ml</button><button class="btn o" data-a="ml" data-d="500">+ Garrafa 500 ml</button></div>';
+ t+='<div class="msg">'+(v.ml>=META?"Meta batida! Parabéns!":v.ml>0?"Faltam "+(META-v.ml)+" ml ("+Math.ceil((META-v.ml)/COPO)+" copos)":"Comece com 1 copo agora")+'</div></div>';
+ t+='<div class="card"><h2>Refeições do dia</h2>';
+ for(i=0;i<5;i++)t+='<button class="meal'+(v.m[i]?' on':'')+(i===nx?' next':'')+'" data-a="meal" data-i="'+i+'"><span class="ck">'+(v.m[i]?'✓':'')+'</span><span><b>'+H[i][0]+' · '+H[i][1]+(i===nx?' (próxima)':'')+'</b><small>'+dia[i]+'</small></span></button>';
+ t+='<div class="msg">'+v.m.reduce(function(a,b){return a+b},0)+' de 5 refeições seguidas</div></div>';
+ t+='<div class="card"><h2>Outras bebidas</h2>';
+ [["ref","Refrigerante / suco com açúcar"],["alc","Bebida alcoólica (doses)"],["cafe","Café / chá sem açúcar"]].forEach(function(x){t+='<div class="it"><span>'+x[1]+'</span><div class="ctr"><button data-a="cnt" data-k="'+x[0]+'" data-d="-1">−</button><span>'+v[x[0]]+'</span><button data-a="cnt" data-k="'+x[0]+'" data-d="1">+</button></div></div>'});
+ t+='</div><div class="card"><h2>Registro do dia</h2><div class="it"><span>Exercício (minutos)</span><div class="ctr"><button data-a="ex" data-d="-10">−</button><span style="min-width:34px">'+v.ex+'</span><button data-a="ex" data-d="10">+</button></div></div>';
+ t+='<div style="margin-top:10px"><label class="sub">Peso (kg)</label><input type="number" inputmode="decimal" step="0.1" min="0" id="peso" value="'+v.peso+'" placeholder="Ex.: 82,5"></div>';
+ t+='<div style="margin-top:10px"><label class="sub">Anotações</label><textarea id="nota" rows="3" placeholder="Como foi o dia? Fome, dificuldades, vitórias...">'+v.nota.replace(/</g,"&lt;")+'</textarea></div></div>';
+ return t;
+}
+function vMenu(){
+ var dia=D[mday],t='<h1>Cardápio da Semana</h1><p class="sub">Alimentos simples, com horário e quantidade em gramas</p><div class="chips">';
+ for(var d=0;d<7;d++)t+='<button class="chip'+(d===mday?' on':'')+'" data-a="mday" data-d="'+d+'">'+AB[d]+'</button>';
+ t+='</div><div class="card"><h2>'+NOMES[mday]+'</h2>';
+ for(var i=0;i<5;i++)t+='<div class="it" style="align-items:flex-start"><b style="min-width:52px;color:var(--ac)">'+H[i][0]+'</b><span><b>'+H[i][1]+'</b><br>'+dia[i]+'</span></div>';
+ t+='</div><div class="card"><h2>Medidas de referência (alimento pronto)</h2><ul class="tp">'+REF.map(function(x){return"<li>"+x+"</li>"}).join("")+'</ul></div>';
+ t+='<div class="card"><h2>Regras do dia a dia</h2><ul class="tp">'+DICAS.map(function(x){return"<li>"+x+"</li>"}).join("")+'</ul></div>';
+ t+='<p class="warn">Orientação geral. Não substitui acompanhamento com nutricionista e médico.</p>';
+ return t;
+}
+function vProg(){
+ var t='<h1>Meu Progresso</h1><p class="sub">Semana de '+cur.getDate()+" "+MES[cur.getMonth()]+' e histórico</p>';
+ var base=new Date(cur);base.setDate(base.getDate()-base.getDay());
+ var tot=0,ok=0,ref=0,ex=0,dias=0,mt=0;
+ t+='<div class="card"><h2>Água na semana</h2><div class="wk">';
+ for(var j=0;j<7;j++){var d=new Date(base);d.setDate(base.getDate()+j);var x=get(d);tot+=x.ml;ex+=x.ex;ref+=x.ref;if(x.ml>0)dias++;if(x.ml>=META)ok++;mt+=x.m.reduce(function(a,b){return a+b},0);
+  t+='<div class="'+(x.ml>=META?'ok':'')+'">'+AB[j]+'<b><i style="height:'+Math.min(100,x.ml/META*100)+'%"></i></b>'+fm((x.ml/1000).toFixed(1))+'L</div>'}
+ t+='</div></div><div class="card"><h2>Resumo da semana</h2><div class="st"><div><b>'+ok+'/7</b><span>dias com meta de água</span></div><div><b>'+fm((dias?tot/dias/1000:0).toFixed(1))+' L</b><span>média por dia registrado</span></div><div><b>'+Math.round(mt/35*100)+'%</b><span>refeições seguidas</span></div><div><b>'+ex+' min</b><span>de exercício</span></div><div><b>'+ref+'</b><span>refrigerantes/sucos com açúcar</span></div></div></div>';
+ var ps=Object.keys(S).filter(function(k){return parseFloat(S[k].peso)>0}).sort().slice(-30);
+ t+='<div class="card"><h2>Evolução do peso</h2>';
+ if(ps.length<2)t+='<p class="sub">Registre o peso em pelo menos 2 dias para ver o gráfico.</p>';
+ else{var vals=ps.map(function(k){return parseFloat(S[k].peso)}),mn=Math.min.apply(0,vals)-1,mx=Math.max.apply(0,vals)+1;
+  var pts=vals.map(function(v,i){return(20+i*(300/(vals.length-1))).toFixed(1)+","+(110-(v-mn)/(mx-mn)*95).toFixed(1)}).join(" ");
+  t+='<svg viewBox="0 0 340 130"><polyline points="'+pts+'" fill="none" stroke="var(--ac)" stroke-width="3" stroke-linejoin="round"/>'+vals.map(function(v,i){return'<circle cx="'+(20+i*(300/(vals.length-1))).toFixed(1)+'" cy="'+(110-(v-mn)/(mx-mn)*95).toFixed(1)+'" r="3.5" fill="var(--ac)"/>'}).join("")+'<text x="4" y="124" font-size="11" fill="var(--mu)">'+fm(vals[0])+' kg</text><text x="336" y="124" font-size="11" text-anchor="end" fill="var(--mu)">'+fm(vals[vals.length-1])+' kg</text></svg>';
+  var df=vals[vals.length-1]-vals[0];t+='<div class="msg">Variação: '+(df>0?"+":"")+fm(df.toFixed(1))+' kg desde o primeiro registro</div>'}
+ t+='</div><div class="card"><h2>Backup dos dados</h2><p class="sub">Os registros ficam salvos neste navegador. Exporte de vez em quando para não perder.</p><div class="row"><button class="btn" data-a="exp">Exportar backup</button><button class="btn o" data-a="imp">Importar backup</button></div><input type="file" id="file" accept="application/json" hidden><button class="link" data-a="zera">Apagar todos os dados</button></div>';
+ return t;
+}
+function render(){
+ app.innerHTML=tab==="hoje"?vHoje():tab==="menu"?vMenu():vProg();
+ document.querySelectorAll("#tabs button").forEach(function(b){b.className=b.dataset.t===tab?"on":""});
+ var p=document.getElementById("peso"),n=document.getElementById("nota");
+ if(p)p.oninput=function(){var v=get(cur);v.peso=p.value;put(v)};
+ if(n)n.oninput=function(){var v=get(cur);v.nota=n.value;put(v)};
+ var f=document.getElementById("file");
+ if(f)f.onchange=function(){var r=new FileReader();r.onload=function(){try{var o=JSON.parse(r.result);if(o&&typeof o==="object"){S=o;save();render()}}catch(e){alert("Arquivo inválido.")}};if(f.files[0])r.readAsText(f.files[0])};
+}
+app.addEventListener("click",function(e){
+ var b=e.target.closest("[data-a]");if(!b)return;
+ var a=b.dataset.a,v=get(cur),d=parseInt(b.dataset.d,10),i=parseInt(b.dataset.i,10);
+ if(a==="dia"){cur.setDate(cur.getDate()+d);render();return}
+ if(a==="mday"){mday=d;render();return}
+ if(a==="ml")v.ml=Math.max(0,v.ml+d);
+ else if(a==="copo")v.ml=(i<=Math.floor(v.ml/COPO)?i-1:i)*COPO;
+ else if(a==="meal")v.m[i]=v.m[i]?0:1;
+ else if(a==="cnt")v[b.dataset.k]=Math.max(0,v[b.dataset.k]+d);
+ else if(a==="ex")v.ex=Math.max(0,v.ex+d);
+ else if(a==="exp"){try{var u=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:"application/json"})),l=document.createElement("a");l.href=u;l.download="backup-plano-saude.json";l.click()}catch(x){alert("Não foi possível exportar.")}return}
+ else if(a==="imp"){document.getElementById("file").click();return}
+ else if(a==="zera"){if(confirm("Apagar todos os registros?")){S={};save();render()}return}
+ put(v);render();
+});
+document.getElementById("tabs").addEventListener("click",function(e){var b=e.target.closest("button");if(b){tab=b.dataset.t;render();window.scrollTo(0,0)}});
+render();
+})();
+</script>
+</body>
+</html>
